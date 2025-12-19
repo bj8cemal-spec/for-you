@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+p {
+    font-size: 20px;
+    max-width: 500px;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    font-size: 18px;
+    padding: 12px 25px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff1e4d;
+}
+
+/* Love meter */
+.meter {
+    width: 300px;
+    height: 25px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #ff4d6d, #ff99aa);
+    transition: width 1.5s;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: explode 2s forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey ❤️</h1>
+<p id="msg">Click the button</p>
+
+<div class="meter">
+    <div class="fill" id="fill"></div>
+</div>
+
+<button onclick="loveExplosion()">Click me 💥</button>
+
+<script>
+const messages = [
+    "well sorry for sometimes bottlenecking",
+    "i always love you",
+    "never DARE to overthink",
+    "i think sandu loves clementine belite",
+    "dont worry i dont have your exact location ip adress and details, because i already have them",
+    "like the color?",
+    "what about the hearts?",
+    "yeah so just make sure u dont overthink",
+    "i did this with vs and i used chatgpt ONLY on the gradient color",
+    "also javascript is hard like DAMN",
+    "yeah i lobb u",
+    "goodbye"
+];
+
+let index = 0;
+
+function loveExplosion() {
+    // change text in order
+    document.getElementById("msg").innerText = messages[index];
+    index++;
+
+    if (index >= messages.length) {
+        index = 0;
+    }
+
+    // fill love meter
+    document.getElementById("fill").style.width = "100%";
+
+    // heart explosion
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        heart.style.setProperty("--x", (Math.random() * 500 - 250) + "px");
+        heart.style.setProperty("--y", (Math.random() * 500 - 250) + "px");
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
